@@ -1,0 +1,88 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Dreamy floating gradient blobs */
+.blob1 {
+  position: fixed;
+  top: -220px; right: -180px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle,
+    rgba(129, 140, 248, 0.22) 0%,
+    rgba(56, 189, 248, 0.12) 40%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: driftA 14s ease-in-out infinite;
+}
+
+.blob2 {
+  position: fixed;
+  bottom: -200px; left: -160px;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle,
+    rgba(167, 139, 250, 0.20) 0%,
+    rgba(99, 102, 241, 0.10) 40%,
+    transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: driftB 18s ease-in-out infinite;
+}
+
+.blob3 {
+  position: fixed;
+  top: 45%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse,
+    rgba(196, 181, 253, 0.08) 0%,
+    transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: driftC 22s ease-in-out infinite;
+}
+
+@keyframes driftA {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33%       { transform: translate(-30px, 20px) scale(1.05); }
+  66%       { transform: translate(15px, -25px) scale(0.95); }
+}
+@keyframes driftB {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%       { transform: translate(40px, -30px) scale(1.08); }
+}
+@keyframes driftC {
+  0%, 100% { transform: translate(-50%,-50%) scale(1); }
+  40%       { transform: translate(-50%,-50%) scale(1.1); }
+  70%       { transform: translate(-50%,-50%) scale(0.95); }
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+@media (max-width: 600px) {
+  .main { padding: 18px 12px 56px; }
+}
+
+.themeOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.3);
+  backdrop-filter: blur(2px);
+  z-index: 299;
+  animation: fadeIn 0.2s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

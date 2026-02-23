@@ -1,0 +1,281 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(24px) saturate(200%) brightness(1.1);
+  -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.1);
+  
+  
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 2px 24px rgba(99,102,241,0.08);
+  animation: headerSlideDown 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes headerSlideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+.inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logoWrap {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.logoWrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+  border-radius: inherit;
+}
+
+.logoIcon {
+  font-size: 22px;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #4338ca, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.tagline {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--violet-400);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 10px 22px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.38);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.addBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+  border-radius: inherit;
+  transition: opacity var(--transition-fast);
+}
+
+.addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(99,102,241,0.50);
+}
+
+.addBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(99,102,241,0.30);
+}
+
+.addIcon {
+  font-size: 1.2rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .inner { padding: 11px 12px; }
+  .title { font-size: 1.1rem; }
+  .addBtn { padding: 9px 14px; font-size: 0.82rem; }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.themeBtn {
+  width: 40px; height: 40px;
+  background: rgba(238,242,255,0.8);
+  border: 1.5px solid rgba(199,210,254,0.6);
+  border-radius: var(--radius-md);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(8px);
+}
+
+.themeBtn:hover {
+  background: rgba(238,242,255,1);
+  border-color: var(--indigo-300);
+  transform: scale(1.08) rotate(-8deg);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.2);
+}
+
+/* ---- User Avatar & Menu ---- */
+.userWrap {
+  position: relative;
+}
+
+.avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #818cf8, #6366f1, #a78bfa);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  border: 2px solid rgba(255,255,255,0.6);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 12px rgba(99,102,241,0.35);
+  transition: all var(--transition-base);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.avatar:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.5);
+  border-color: white;
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.userMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(199,210,254,0.5);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(15,23,42,0.18), 0 2px 8px rgba(99,102,241,0.1);
+  padding: 8px;
+  min-width: 220px;
+  z-index: 101;
+  animation: menuPop 0.22s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes menuPop {
+  from { opacity: 0; transform: scale(0.9) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.userMenuInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 12px;
+}
+
+.userMenuAvatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.userMenuName {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--indigo-900);
+  line-height: 1.2;
+}
+
+.userMenuEmail {
+  font-size: 0.7rem;
+  color: var(--slate-400);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 148px;
+}
+
+.userMenuDivider {
+  height: 1px;
+  background: rgba(199,210,254,0.4);
+  margin: 0 4px 6px;
+}
+
+.signOutBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--slate-500);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.signOutBtn:hover {
+  background: var(--red-100);
+  color: #dc2626;
+}
+
+@media (max-width: 480px) {
+  .avatar { width: 34px; height: 34px; font-size: 0.72rem; }
+}
